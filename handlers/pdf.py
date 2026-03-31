@@ -41,7 +41,7 @@ async def save_email(message: types.Message, state: FSMContext):
     update_user_email(message.from_user.id, email)
     
     # Добавляем в email-рассылку (SendPulse / GetCourse)
-    add_to_email_list(email, message.from_user.first_name)
+    await add_to_email_list(email, message.from_user.first_name)
     
     await message.answer(
         "✅ **Email сохранён!**\n\n"
