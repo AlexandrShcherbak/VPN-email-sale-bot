@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  bot:
+    build: .
+    environment:
+      - BOT_TOKEN=${BOT_TOKEN}
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/vpn_bot
+    depends_on:
+      - db
+    volumes:
+      - ./:/app
+    restart: always
+
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=vpn_bot
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: always
+
+  webhook:
+    build:
+      context: .
+      dockerfile: Dockerfile.webhook
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/vpn_bot
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    restart: always
+
+volumes:
+  postgres_data:
